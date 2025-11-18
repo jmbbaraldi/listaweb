@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Semântica</title>
+    <!-- Vinculando o CSS (Exercício 4) -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Exercício 1: Estrutura Semântica -->
+    <header>
+        <h1>Título Principal da Página</h1>
+        <p>Este é um parágrafo introdutório no cabeçalho.</p>
+
+        <!-- Exercício 7: Menu Hamburger (HTML) -->
+        <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false">
+            <span class="linha"></span>
+            <span class="linha"></span>
+            <span class="linha"></span>
+        </button>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="listas.html">Listas</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Missão</h2>
+            <p>Nossa missão é fornecer soluções incríveis que resolvam problemas reais dos nossos clientes, sempre com foco na qualidade e inovação.</p>
+        </section>
+
+        <section>
+            <h2>Visão</h2>
+            <!-- Exercício 5: Aplicando ID #importante -->
+            <p id="importante">Nossa visão é ser referência no mercado, reconhecidos pela excelência e por transformar ideias em realidade. Este parágrafo tem uma borda superior especial.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Exercício 7: Menu Hamburger (JavaScript) -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mainNav = document.getElementById('main-nav');
+
+        menuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('aberto');
+            
+            const estaAberto = mainNav.classList.contains('aberto');
+            menuBtn.setAttribute('aria-expanded', estaAberto);
+            if (estaAberto) {
+                menuBtn.setAttribute('aria-label', 'Fechar menu');
+            } else {
+                menuBtn.setAttribute('aria-label', 'Abrir menu');
+            }
+        });
+    </script>
+</body>
+</html>
